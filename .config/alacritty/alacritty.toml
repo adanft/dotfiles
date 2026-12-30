@@ -1,15 +1,18 @@
-general.import = ["~/.config/alacritty/theme.toml"]
+[general]
+import = ["~/.config/alacritty/theme.toml"]
 
+# Match Ghostty's borderless window and balance leftover space.
 [window]
-padding = { x = 4, y = 2 }
-dynamic_padding = true 
-opacity = 0.95
+decorations = "None"
+padding = { x = 0, y = 0 }
+dynamic_padding = true
+opacity = 1.0
 
 [font]
-normal = { family = "IosevkaTerm NF", style = "Regular" }
-
+normal = { family = "IosevkaTerm Nerd Font", style = "Regular" }
 size = 12
 
+# Alacritty-specific selection and cursor behavior.
 [selection]
 save_to_clipboard = true
 

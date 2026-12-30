@@ -1,3 +1,4 @@
+# Match Ghostty's built-in Catppuccin Mocha palette.
 [colors.primary]
 background = "#1e1e2e"
 foreground = "#cdd6f4"
@@ -48,19 +49,10 @@ white = "#bac2de"
 
 [colors.bright]
 black = "#585b70"
-red = "#f38ba8"
-green = "#a6e3a1"
-yellow = "#f9e2af"
-blue = "#89b4fa"
-magenta = "#f5c2e7"
-cyan = "#94e2d5"
+red = "#f7aec2"
+green = "#c2ecbf"
+yellow = "#fcd682"
+blue = "#aeccfc"
+magenta = "#f398da"
+cyan = "#b1eae1"
 white = "#a6adc8"
-
-[[colors.indexed_colors]]
-index = 16
-color = "#fab387"
-
-[[colors.indexed_colors]]
-index = 17
-color = "#f5e0dc"
-
