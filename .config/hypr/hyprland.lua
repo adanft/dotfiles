@@ -62,10 +62,6 @@ hl.env("XCURSOR_THEME", "Sweet-cursors")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_THEME", "Sweet-cursors")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
-hl.env("XDG_SESSION_DESKTOP", "Hyprland")
-hl.env("XDG_SESSION_TYPE", "wayland")
-hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 local nvidia_module = io.open("/sys/module/nvidia/version", "r")
 if nvidia_module then

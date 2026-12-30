@@ -70,7 +70,7 @@ Use `laptop` for battery/backlight support, `desktop` for a full workstation, an
   - `Sweet-Ambar-Blue-Dark-v40`
   - `candy-icons`
   - `Qogir`
-  - `Qogir` cursor theme
+  - `Sweet-cursors` cursor theme for Hyprland
 
 ## Install
 
@@ -165,7 +165,7 @@ Desktop and laptop profiles provide the BlueZ daemon and `bluetoothctl` command 
 | `.colors.sh` | `~/.colors.sh` |
 | `Wallpapers` | `~/Wallpapers` |
 
-The editor-only `.luarc.json` stays in the repository; existing local copies are left alone.
+Hyprland uses the session's XDG defaults. The editor-only `.luarc.json` stays in the repository; existing local copies are left alone.
 
 ## System files and services
 
@@ -301,7 +301,7 @@ That works well for laptops, VMs, and changing monitor setups. A fixed three-mon
 hyprctl monitors
 ```
 
-When the NVIDIA kernel module is present, Hyprland also exports the NVIDIA VA-API, GBM backend, and GLX vendor environment variables. Other GPUs keep the portable defaults.
+When the NVIDIA kernel module is present, Hyprland also exports `LIBVA_DRIVER_NAME`, `NVD_BACKEND`, and `__GLX_VENDOR_LIBRARY_NAME`. Other GPUs keep the portable defaults.
 
 ## Zsh
 
