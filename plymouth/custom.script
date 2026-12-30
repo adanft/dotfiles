@@ -1,106 +1,71 @@
-# Plymouth Custom Theme Script
-# Palette: Catppuccin Mocha
+# Catppuccin Mocha Base (#1E1E2E)
+BG_R = 0.118;
+BG_G = 0.118;
+BG_B = 0.180;
 
-# --- Background (Catppuccin Mocha Base #1E1E2E) ---
-bg_r = 0.118;
-bg_g = 0.118;
-bg_b = 0.180;
-
-Window.SetBackgroundTopColor(bg_r, bg_g, bg_b);
-Window.SetBackgroundBottomColor(bg_r, bg_g, bg_b);
-
-# --- Utility functions ---
-
-fun set_scaled_sprite(sprite, image, zoom) {
-    sprite.SetImage(image.Scale(image.GetWidth() * zoom, image.GetHeight() * zoom));
-}
-
-fun position_sprite(sprite, x, y) {
-    sprite.SetX(Window.GetWidth() * x - sprite.GetImage().GetWidth() / 2);
-    sprite.SetY(Window.GetHeight() * y - sprite.GetImage().GetHeight() / 2);
-}
-
-fun ease_coefficient(percent) {
-    if (percent < 0) percent = 0;
-    if (percent > 1) percent = 1;
-    return (percent * percent) / (percent * percent + (1 - percent) * (1 - percent));
-}
-
-fun ease_value(min, max, percent) {
-    return min + ease_coefficient(percent) * (max - min);
-}
-
-# --- Logo ---
-
-logo_image = Image("logo.png");
-logo_sprite = Sprite();
-
-if (logo_image) {
-    set_scaled_sprite(logo_sprite, logo_image, 1);
-    position_sprite(logo_sprite, 0.5, 0.45);
-}
-
-# --- Spinner ---
-
+LOGO_X = 0.5;
+LOGO_Y = 0.45;
+SPINNER_X = 0.5;
+SPINNER_Y = 0.8;
 SPINNER_STEPS = 100;
 SPINNER_RADIANS_PER_STEP = 6.2831 / SPINNER_STEPS;
 
-spinner_image = Image("spinner.png");
-spinner_sprite = Sprite();
-
-counter = 0;
-
-fun animate() {
-    counter++;
-
-    if (counter >= SPINNER_STEPS)
-        counter = 0;
-
-    if (spinner_image) {
-        rotation_angle = counter * SPINNER_RADIANS_PER_STEP;
-        spinner_sprite.SetImage(spinner_image.Rotate(rotation_angle));
-
-        if (spinner_sprite.GetImage())
-            position_sprite(spinner_sprite, 0.5, 0.8);
-    }
-}
-
-# --- Password prompt (reuse sprites to avoid leaks) ---
-
-prompt_sprite = Sprite();
+TEXT_X = 10;
+PROMPT_BOTTOM = 100;
+BULLET_BOTTOM = 50;
+MESSAGE_BOTTOM = 30;
+BULLET_SPACING = 20;
 MAX_BULLETS = 32;
+
+# --- Sprites and layout ---
+
+Window.SetBackgroundTopColor(BG_R, BG_G, BG_B);
+Window.SetBackgroundBottomColor(BG_R, BG_G, BG_B);
+
+logo_image = Image("logo.png");
+logo_sprite = Sprite(logo_image);
+spinner_image = Image("spinner.png");
+spinner_sprite = Sprite(spinner_image);
+prompt_sprite = Sprite();
+message_sprite = Sprite();
 bullet_sprites = [];
 
-for (i = 0; i < MAX_BULLETS; i++) {
+for (i = 0; i < MAX_BULLETS; i++)
     bullet_sprites[i] = Sprite();
-}
 
-fun display_password_callback(prompt, bullets) {
-    prompt_sprite.SetImage(Image.Text(prompt, 1, 1, 1));
-    prompt_sprite.SetPosition(10, Window.GetHeight() - 100, 1);
-
-    bullet_image = Image.Text("•", 1, 1, 1);
-
-    for (i = 0; i < MAX_BULLETS; i++) {
-        if (i < bullets) {
-            bullet_sprites[i].SetImage(bullet_image);
-            bullet_sprites[i].SetPosition(10 + i * 20, Window.GetHeight() - 50, 1);
-            bullet_sprites[i].SetOpacity(1);
-        } else {
-            bullet_sprites[i].SetOpacity(0);
-        }
+fun center_sprite(sprite, image, x, y) {
+    if (image) {
+        sprite.SetX(Window.GetWidth() * x - image.GetWidth() / 2);
+        sprite.SetY(Window.GetHeight() * y - image.GetHeight() / 2);
     }
 }
 
-# --- Messages ---
+# Rotation preserves image dimensions. Reposition only when displays change.
+fun update_layout() {
+    center_sprite(logo_sprite, logo_image, LOGO_X, LOGO_Y);
+    center_sprite(spinner_sprite, spinner_image, SPINNER_X, SPINNER_Y);
 
-message_sprite = Sprite();
-message_sprite.SetPosition(10, 10, 1);
-
-fun display_message_callback(message) {
-    message_sprite.SetImage(Image.Text(message, 1, 1, 1));
-    message_sprite.SetPosition(10, Window.GetHeight() - 30, 1);
+    height = Window.GetHeight();
+    prompt_sprite.SetPosition(TEXT_X, height - PROMPT_BOTTOM, 1);
+    message_sprite.SetPosition(TEXT_X, height - MESSAGE_BOTTOM, 1);
+    for (i = 0; i < MAX_BULLETS; i++)
+        bullet_sprites[i].SetPosition(TEXT_X + i * BULLET_SPACING, height - BULLET_BOTTOM, 1);
 }
+
+update_layout();
+Plymouth.SetDisplayHotplugFunction(update_layout);
+
+# --- Spinner ---
+
+frame = 0;
+
+fun animate() {
+    global.frame = (frame + 1) % SPINNER_STEPS;
+    if (spinner_image)
+        spinner_sprite.SetImage(spinner_image.Rotate(frame * SPINNER_RADIANS_PER_STEP));
+}
+
+# --- Password prompt ---
 
 fun display_normal_callback() {
     prompt_sprite.SetOpacity(0);
@@ -108,9 +73,37 @@ fun display_normal_callback() {
         bullet_sprites[i].SetOpacity(0);
 }
 
+fun display_password_callback(prompt, bullets) {
+    prompt_sprite.SetImage(Image.Text(prompt, 1, 1, 1));
+    prompt_sprite.SetOpacity(1);
+
+    if (!global.bullet_image) {
+        global.bullet_image = Image.Text("•", 1, 1, 1);
+        for (i = 0; i < MAX_BULLETS; i++)
+            bullet_sprites[i].SetImage(bullet_image);
+    }
+
+    for (i = 0; i < MAX_BULLETS; i++)
+        bullet_sprites[i].SetOpacity(i < bullets);
+}
+
+# --- Messages ---
+
+fun display_message_callback(message) {
+    global.current_message = message;
+    message_sprite.SetImage(Image.Text(message, 1, 1, 1));
+    message_sprite.SetOpacity(1);
+}
+
+fun hide_message_callback(message) {
+    if (message == global.current_message)
+        message_sprite.SetOpacity(0);
+}
+
 # --- Register callbacks ---
 
 Plymouth.SetRefreshFunction(animate);
 Plymouth.SetDisplayNormalFunction(display_normal_callback);
 Plymouth.SetDisplayPasswordFunction(display_password_callback);
-Plymouth.SetMessageFunction(display_message_callback);
+Plymouth.SetDisplayMessageFunction(display_message_callback);
+Plymouth.SetHideMessageFunction(hide_message_callback);
