@@ -1,19 +1,26 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# General
 add_newline = false
 
+# Prompt character
 [character]
 error_symbol = "[](bold red)"
 success_symbol = "[](bold green)"
-vicmd_symbol = "[](bold yellow)"
+vimcmd_symbol = "[](bold yellow)"
 
+# Directory
 [directory]
 style = "bold blue"
 truncation_length = 4
 read_only = ""
 
+# Command duration
 [cmd_duration]
 min_time = 1000
 format = "[](purple) [$duration]($style) "
 
+# Programming languages
 [python]
 symbol = "󰌠 "
 
@@ -26,6 +33,7 @@ symbol = " "
 [rust]
 symbol = "󱘗 "
 
+# Packages and runtimes
 [package]
 symbol = " "
 
