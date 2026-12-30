@@ -15,7 +15,7 @@ select_profile() {
   fi
 
   local choice
-  choice="$(gum_choose \
+  choice="$(choose_option \
     "Select installer profile" \
     laptop desktop vm)" || return 1
 

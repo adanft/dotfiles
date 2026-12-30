@@ -6,7 +6,7 @@ interactive_terminal() {
   [[ -t 0 && -t 2 ]]
 }
 
-gum_confirm_or_prompt() {
+confirm_prompt() {
   local message="$1"
 
   if ! interactive_terminal; then
@@ -20,7 +20,7 @@ gum_confirm_or_prompt() {
   [[ "$answer" =~ ^[Yy]$|^[Yy][Ee][Ss]$ ]]
 }
 
-gum_choose() {
+choose_option() {
   local prompt="$1"
   shift
   local choices=("$@")

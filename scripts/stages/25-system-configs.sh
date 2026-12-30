@@ -80,7 +80,7 @@ regenerate_initramfs_if_confirmed() {
     return 0
   fi
 
-  if ! gum_confirm_or_prompt "Regenerate initramfs now with mkinitcpio -P for Plymouth changes?"; then
+  if ! confirm_prompt "Regenerate initramfs now with mkinitcpio -P for Plymouth changes?"; then
     log_warn "Skipping initramfs regeneration; run 'sudo mkinitcpio -P' later if Plymouth should apply at boot."
     return 0
   fi

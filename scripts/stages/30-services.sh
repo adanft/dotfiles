@@ -8,7 +8,7 @@ confirm_and_enable_service() {
     return 0
   fi
 
-  if ! gum_confirm_or_prompt "Enable $service now?"; then
+  if ! confirm_prompt "Enable $service now?"; then
     log_warn "Skipping $service enablement."
     return 0
   fi
