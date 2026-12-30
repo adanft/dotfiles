@@ -58,7 +58,6 @@ copy_config_children() {
 
 copy_hypr_config() {
   copy_config_children "$REPO_ROOT/.config/hypr" "$HOME/.config/hypr" \
-    ".luarc.json" \
     "hyprland.lua" \
     "scripts"
 }

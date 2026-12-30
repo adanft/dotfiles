@@ -160,8 +160,12 @@ Desktop and laptop profiles provide the BlueZ daemon and `bluetoothctl` command 
 | `.config/alacritty` | `~/.config/alacritty` |
 | `.config/starship` | `~/.config/starship` |
 | `.config/fastfetch` | `~/.config/fastfetch` |
+| `.config/hypr/{hyprland.lua,scripts}` | `~/.config/hypr/` |
 | `.zshrc` | `~/.zshrc` |
+| `.colors.sh` | `~/.colors.sh` |
 | `Wallpapers` | `~/Wallpapers` |
+
+The editor-only `.luarc.json` stays in the repository; existing local copies are left alone.
 
 ## System files and services
 
