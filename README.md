@@ -49,7 +49,7 @@ Use `laptop` for battery/backlight support, `desktop` for a full workstation, an
 | Shell | Zsh, Starship, Zinit bootstrap, `$HOME/.local/bin` in PATH. |
 | Terminal workflow | Ghostty (primary), Alacritty (secondary), Yazi, Fastfetch. |
 | Login/boot visuals | Greetd/Tuigreet and Plymouth custom theme. |
-| Screenshots/clipboard | Grim, Slurp, wl-clipboard, IMV. |
+| Clipboard and images | wl-clipboard, Hyprpicker, IMV. |
 | Networking | NetworkManager. |
 
 ## Why this is a good base
