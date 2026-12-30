@@ -315,7 +315,7 @@ The installer copies `.zshrc`, attempts to set Zsh as the default shell when pos
 
 Pacman installs Starship before the installer copies `.zshrc`. Zsh initializes it directly using `~/.config/starship/starship.toml`. If migrating manually from the Zinit version, install the `starship` package first. The installer does not delete old Zinit downloads.
 
-First Zsh startup still needs internet access to bootstrap Zinit and download plugins and snippets.
+First Zsh startup needs internet access to download Zinit, the completion plugins, autosuggestions, syntax highlighting and the `sudo` snippet (double Escape). If Zinit is unavailable, Zsh warns and continues with built-in completion. The shell no longer loads the `command-not-found` snippet and does not require `pkgfile`.
 
 ## Neovim
 
