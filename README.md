@@ -159,11 +159,13 @@ Desktop and laptop profiles provide the BlueZ daemon and `bluetoothctl` command 
 | `.config/ghostty` | `~/.config/ghostty` |
 | `.config/alacritty` | `~/.config/alacritty` |
 | `.config/starship` | `~/.config/starship` |
-| `.config/fastfetch` | `~/.config/fastfetch` |
+| `.config/fastfetch/{config.jsonc,logo.txt}` | `~/.config/fastfetch/` |
 | `.config/hypr/{hyprland.lua,scripts}` | `~/.config/hypr/` |
 | `.zshrc` | `~/.zshrc` |
 | `.colors.sh` | `~/.colors.sh` |
 | `Wallpapers` | `~/Wallpapers` |
+
+Fastfetch uses `logo.txt` for display. The installer skips the editable `logo-source.txt` and leaves existing local copies untouched.
 
 Hyprland uses the session's XDG defaults. Alacritty selects its own terminal type and display scaling. The editor-only `.luarc.json` stays in the repository; existing local copies are left alone.
 

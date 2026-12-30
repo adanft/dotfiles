@@ -9,6 +9,7 @@ source scripts/lib/backup.sh
 source scripts/lib/system-file.sh
 source scripts/lib/systemd.sh
 source scripts/lib/profile.sh
+source scripts/stages/20-user-configs.sh
 source scripts/stages/25-system-configs.sh
 source scripts/stages/30-services.sh
 
@@ -30,6 +31,21 @@ expect_actions() {
   [[ "${actions[*]}" == "$*" ]] || die "Expected [$*], got [${actions[*]}]"
   actions=()
 }
+
+# Install only Fastfetch's runtime files, not the editable logo source.
+(
+  ensure_real_dir() { :; }
+  set_default_shell_zsh() { :; }
+  copy_config() {
+    local path="${1#"$REPO_ROOT/"}"
+    if [[ "$path" == .config/fastfetch* ]]; then
+      [[ "$2" == "$HOME/$path" ]] || die "Unexpected Fastfetch destination: $2"
+      actions+=("$path")
+    fi
+  }
+  stage_user_configs
+  expect_actions .config/fastfetch/config.jsonc .config/fastfetch/logo.txt
+)
 
 # Only new content should set the flag; subsequent matches must not clear it.
 changed=0

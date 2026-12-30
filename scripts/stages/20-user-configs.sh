@@ -7,7 +7,8 @@ stage_user_configs() {
     .config/ghostty
     .config/alacritty
     .config/starship
-    .config/fastfetch
+    .config/fastfetch/config.jsonc
+    .config/fastfetch/logo.txt
     .zshrc
     .colors.sh
     Wallpapers
