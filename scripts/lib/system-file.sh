@@ -9,34 +9,6 @@ file_mode() {
   stat -c '%a' "$1" 2>/dev/null || true
 }
 
-system_file_backup_path() {
-  local target="$1"
-  local dir base name ext timestamp backup candidate counter
-
-  timestamp="$(date +%Y%m%d-%H%M%S-%N)"
-  dir="$(dirname "$target")"
-  base="$(basename "$target")"
-
-  if [[ "$base" == *.* && "$base" != .* ]]; then
-    name="${base%.*}"
-    ext=".${base##*.}"
-  else
-    name="$base"
-    ext=""
-  fi
-
-  backup="$dir/$name.backup.$timestamp$ext"
-  candidate="$backup"
-  counter=1
-
-  while [[ -e "$candidate" || -L "$candidate" ]]; do
-    candidate="$dir/$name.backup.$timestamp.$counter$ext"
-    counter=$((counter + 1))
-  done
-
-  printf '%s\n' "$candidate"
-}
-
 install_system_file() {
   local source="$1"
   local target="$2"
