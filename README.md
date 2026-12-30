@@ -165,7 +165,7 @@ Desktop and laptop profiles provide the BlueZ daemon and `bluetoothctl` command 
 | `.colors.sh` | `~/.colors.sh` |
 | `Wallpapers` | `~/Wallpapers` |
 
-Hyprland uses the session's XDG defaults. The editor-only `.luarc.json` stays in the repository; existing local copies are left alone.
+Hyprland uses the session's XDG defaults. Alacritty selects its own terminal type and display scaling. The editor-only `.luarc.json` stays in the repository; existing local copies are left alone.
 
 ## System files and services
 
