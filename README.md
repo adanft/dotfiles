@@ -135,7 +135,7 @@ The VM profile is intentionally conservative: no Bluetooth, power profiles, or b
 hyprland xdg-desktop-portal-hyprland pcmanfm-qt
 ghostty alacritty zsh starship neovim yazi fastfetch
 hyprpicker wireplumber playerctl greetd greetd-tuigreet plymouth imv
-wl-clipboard jq kbd libnotify which xdg-user-dirs networkmanager git
+wl-clipboard jq kbd xdg-user-dirs networkmanager git
 bat fzf eza zoxide ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols
 ```
 

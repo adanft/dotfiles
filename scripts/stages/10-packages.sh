@@ -26,8 +26,6 @@ stage_packages() {
     wl-clipboard
     jq
     kbd
-    libnotify
-    which
     xdg-user-dirs
     networkmanager
     git
