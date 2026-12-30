@@ -177,7 +177,7 @@ Greetd is the login manager, Tuigreet is the text-based login screen, and Plymou
 | --- | --- |
 | `greetd/config.toml` | `/etc/greetd/config.toml` |
 | `greetd/tuigreet.toml` | `/etc/tuigreet/config.toml` |
-| `tty/tty-colors.conf` | `/usr/share/themes/tty-colors.conf` |
+| `tty/tty-colors.conf` | `/etc/tty-colors.conf` |
 | `tty/tty-colors.service` | `/etc/systemd/system/tty-colors.service` |
 | `plymouth/custom.plymouth` | `/usr/share/plymouth/themes/custom/custom.plymouth` |
 | `plymouth/custom.script` | `/usr/share/plymouth/themes/custom/custom.script` |
@@ -206,7 +206,9 @@ If your system uses Dracut instead, the installer still copies the Plymouth them
 
 ## TTY colors and Plymouth
 
-The installer copies the TTY palette and enables `tty-colors.service`. The service applies the palette with `setvtrgb` after Plymouth exits and before Greetd starts, so Tuigreet inherits the same named terminal colors without bootloader-specific configuration.
+The installer copies the TTY palette to `/etc/tty-colors.conf` and offers to enable `tty-colors.service`. The service applies the palette with `setvtrgb` after Plymouth exits and before Greetd starts, so Tuigreet inherits the console colors without bootloader-specific configuration. The palette contains exactly 16 `#RRGGBB` lines in ANSI order (0–15).
+
+On upgrades, the installer leaves `/usr/share/themes/tty-colors.conf` untouched. The updated service reads only `/etc/tty-colors.conf`. If you customized the old palette, transfer those changes to `tty/tty-colors.conf` in the repository before reinstalling.
 
 For Plymouth, make sure your initramfs includes Plymouth support.
 

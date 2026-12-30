@@ -44,7 +44,11 @@ actions=()
 
 # Simulate a fresh install, then isolated updates and unchanged reruns.
 changed_file=all
+palette_target=""
 install_system_file() {
+  if [[ "$1" == "$REPO_ROOT/tty/tty-colors.conf" ]]; then
+    palette_target="$2"
+  fi
   if [[ -n "${4:-}" && ( "$changed_file" == all || "${2##*/}" == "$changed_file" ) ]]; then
     printf -v "$4" '%s' 1
   fi
@@ -52,6 +56,9 @@ install_system_file() {
 
 active_theme=other
 stage_system_configs
+[[ "$palette_target" == /etc/tty-colors.conf ]] || die "Unexpected TTY palette path: $palette_target"
+grep -Fxq "ConditionPathExists=$palette_target" tty/tty-colors.service || die "Wrong TTY palette condition"
+grep -Fxq "ExecStart=/usr/bin/setvtrgb $palette_target" tty/tty-colors.service || die "Wrong setvtrgb path"
 mapfile -t palette < tty/tty-colors.conf
 [[ "${#palette[@]}" == 16 ]] || die "Expected exactly 16 TTY colors"
 for color in "${palette[@]}"; do
