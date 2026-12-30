@@ -1,14 +1,5 @@
 #!/usr/bin/env bash
 
-install_plymouth_theme() {
-  log_info "Installing Plymouth theme files."
-
-  install_system_file "$REPO_ROOT/plymouth/custom.plymouth" /usr/share/plymouth/themes/custom/custom.plymouth 0644
-  install_system_file "$REPO_ROOT/plymouth/custom.script" /usr/share/plymouth/themes/custom/custom.script 0644
-  install_system_file "$REPO_ROOT/plymouth/logo.png" /usr/share/plymouth/themes/custom/logo.png 0644
-  install_system_file "$REPO_ROOT/plymouth/spinner.png" /usr/share/plymouth/themes/custom/spinner.png 0644
-}
-
 current_plymouth_theme() {
   local output theme
   output="$(plymouth-set-default-theme 2>/dev/null || true)"
@@ -16,29 +7,33 @@ current_plymouth_theme() {
   printf '%s\n' "$theme"
 }
 
-set_default_plymouth_theme() {
-  local theme="custom"
+install_plymouth_theme() {
+  local theme="custom" theme_changed=0 file
+  log_info "Installing Plymouth theme files."
+  for file in custom.plymouth custom.script logo.png spinner.png; do
+    install_system_file "$REPO_ROOT/plymouth/$file" \
+      "/usr/share/plymouth/themes/$theme/$file" 0644 theme_changed
+  done
 
-  if [[ "$DRY_RUN" == "1" ]]; then
-    log_info "Would ensure default Plymouth theme is: $theme"
-    run_root plymouth-set-default-theme "$theme"
-    return 0
-  fi
-
-  if ! command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  if [[ "$DRY_RUN" != "1" ]] && ! command -v plymouth-set-default-theme >/dev/null 2>&1; then
     log_warn "plymouth-set-default-theme is unavailable; install the plymouth package before setting the default theme."
     return 0
   fi
 
-  local current_theme
-  current_theme="$(current_plymouth_theme)"
-  if [[ "$current_theme" == "$theme" ]]; then
+  if [[ "$(current_plymouth_theme)" == "$theme" ]]; then
     log_ok "Default Plymouth theme already current: $theme"
-    return 0
+  else
+    log_info "Setting default Plymouth theme: $theme"
+    run_root plymouth-set-default-theme "$theme"
+    theme_changed=1
   fi
 
-  log_info "Setting default Plymouth theme: $theme"
-  run_root plymouth-set-default-theme "$theme"
+  warn_if_mkinitcpio_missing_plymouth_hook
+  if (( theme_changed )); then
+    regenerate_initramfs_if_confirmed
+  else
+    log_ok "Plymouth theme unchanged; skipping initramfs regeneration."
+  fi
 }
 
 warn_if_mkinitcpio_missing_plymouth_hook() {
@@ -102,7 +97,4 @@ stage_system_configs() {
   fi
 
   install_plymouth_theme
-  set_default_plymouth_theme
-  warn_if_mkinitcpio_missing_plymouth_hook
-  regenerate_initramfs_if_confirmed
 }

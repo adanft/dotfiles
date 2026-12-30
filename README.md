@@ -194,11 +194,13 @@ The installer reloads systemd only when it installs or updates `tty-colors.servi
 | `power-profiles-daemon.service` | desktop, laptop |
 | `bluetooth.service` | desktop, laptop |
 
-Plymouth is set to the custom theme. On a plain Arch system using `mkinitcpio`, the installer warns if `/etc/mkinitcpio.conf` does not include the `plymouth` hook and asks before running:
+The installer selects the custom Plymouth theme and checks `/etc/mkinitcpio.conf` for the `plymouth` hook. Only changes to the selected theme or its files trigger a prompt to rebuild the initramfs:
 
 ```sh
 sudo mkinitcpio -P
 ```
+
+If you defer the rebuild or it fails, run the command manually when ready. An unchanged rerun will not prompt again.
 
 If your system uses Dracut instead, the installer still copies the Plymouth theme files, but the splash setup is manual. You can skip this if you do not want a boot/shutdown splash.
 
@@ -320,4 +322,4 @@ Use your own Neovim configuration if you want one. This keeps the desktop instal
 ## After installation checklist
 
 1. Reboot or log out/in if Zsh, Greetd, TTY colors, or Plymouth changes need to apply.
-2. If using Plymouth, finish the initramfs step for your system: `sudo mkinitcpio -P` on mkinitcpio, or `sudo plymouth-set-default-theme custom && sudo dracut-rebuild` on Dracut.
+2. If you deferred the Plymouth rebuild or changed the boot hooks afterwards, follow the initramfs instructions above for your system.
