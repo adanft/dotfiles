@@ -1,16 +1,21 @@
+# Appearance
+theme = Catppuccin Mocha
+background-opacity = 1
 font-family = IosevkaTerm Nerd Font
 font-size = 12
+adjust-cursor-thickness = 1
 
+# Window
 window-decoration = none
 window-theme = ghostty
 window-padding-x = 0
 window-padding-y = 0
-confirm-close-surface = false
-window-show-tab-bar = never
 window-padding-balance = true
-adjust-cursor-thickness = 1
+window-show-tab-bar = never
+confirm-close-surface = false
+gtk-single-instance = true
 
-# Keybindings
+# Keep only clipboard, zoom and reload shortcuts.
 keybind = clear
 keybind = ctrl+shift+c=copy_to_clipboard
 keybind = ctrl+shift+v=paste_from_clipboard
@@ -18,7 +23,3 @@ keybind = ctrl+equal=increase_font_size:1
 keybind = ctrl+-=decrease_font_size:1
 keybind = ctrl+0=reset_font_size
 keybind = ctrl+shift+r=reload_config
-
-# Instance behavior
-gtk-single-instance=true
-theme = Catppuccin Mocha
