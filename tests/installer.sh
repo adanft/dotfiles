@@ -52,6 +52,11 @@ install_system_file() {
 
 active_theme=other
 stage_system_configs
+mapfile -t palette < tty/tty-colors.conf
+[[ "${#palette[@]}" == 16 ]] || die "Expected exactly 16 TTY colors"
+for color in "${palette[@]}"; do
+  [[ "$color" =~ ^#[[:xdigit:]]{6}$ ]] || die "Invalid TTY color: $color"
+done
 expect_actions "systemctl daemon-reload" "plymouth-set-default-theme custom" prompt "mkinitcpio -P"
 
 changed_file=""
