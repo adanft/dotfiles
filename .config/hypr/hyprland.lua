@@ -46,7 +46,7 @@ end
 -------------
 
 local terminal = "ghostty"
-local secondary_terminal = "kitty"
+local secondary_terminal = "alacritty"
 local file_manager = "pcmanfm-qt"
 local picker = "hyprpicker -a"
 local focus_workspace = "$HOME/.config/hypr/scripts/focus_workspace.sh"

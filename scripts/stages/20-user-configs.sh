@@ -6,7 +6,6 @@ stage_user_configs() {
   local links=(
     ".config/ghostty:$HOME/.config/ghostty"
     ".config/alacritty:$HOME/.config/alacritty"
-    ".config/kitty:$HOME/.config/kitty"
     ".config/starship:$HOME/.config/starship"
     ".config/fastfetch:$HOME/.config/fastfetch"
     ".zshrc:$HOME/.zshrc"

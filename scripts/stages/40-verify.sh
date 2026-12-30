@@ -15,7 +15,6 @@ stage_verify() {
     pcmanfm-qt
     ghostty
     alacritty
-    kitty
     zsh
     starship
     nvim

@@ -47,7 +47,7 @@ Use `laptop` for battery/backlight support, `desktop` for a full workstation, an
 | --- | --- |
 | Window manager | Hyprland Lua config, portable monitor defaults, workspace rules, keybindings. |
 | Shell | Zsh, Starship, Zinit bootstrap, `$HOME/.local/bin` in PATH. |
-| Terminal workflow | Ghostty, Kitty, Alacritty, Yazi, Fastfetch. |
+| Terminal workflow | Ghostty (primary), Alacritty (secondary), Yazi, Fastfetch. |
 | Login/boot visuals | Greetd/Tuigreet and Plymouth custom theme. |
 | Screenshots/clipboard | Grim, Slurp, wl-clipboard, IMV. |
 | Networking | NetworkManager. |
@@ -133,7 +133,7 @@ The VM profile is intentionally conservative: no Bluetooth, power profiles, or b
 
 ```text
 hyprland xdg-desktop-portal-hyprland pcmanfm-qt
-ghostty alacritty kitty zsh starship neovim yazi fastfetch
+ghostty alacritty zsh starship neovim yazi fastfetch
 hyprpicker wireplumber playerctl greetd greetd-tuigreet plymouth imv
 wl-clipboard jq kbd libnotify which xdg-user-dirs networkmanager git
 bat fzf eza zoxide ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols
@@ -155,7 +155,6 @@ Desktop and laptop profiles provide the BlueZ daemon and `bluetoothctl` command 
 | --- | --- |
 | `.config/ghostty` | `~/.config/ghostty` |
 | `.config/alacritty` | `~/.config/alacritty` |
-| `.config/kitty` | `~/.config/kitty` |
 | `.config/starship` | `~/.config/starship` |
 | `.config/fastfetch` | `~/.config/fastfetch` |
 | `.zshrc` | `~/.zshrc` |
@@ -248,7 +247,7 @@ Main modifier: `SUPER`.
 | Keybinding | Action |
 | --- | --- |
 | `SUPER + Return` | Open Ghostty. |
-| `SUPER + Shift + Return` | Open Kitty. |
+| `SUPER + Shift + Return` | Open Alacritty. |
 | `SUPER + Q` | Close focused window. |
 | `SUPER + F` | Toggle fullscreen. |
 | `SUPER + Space` | Toggle floating mode. |

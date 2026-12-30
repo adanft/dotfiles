@@ -11,7 +11,6 @@ stage_packages() {
     pcmanfm-qt
     ghostty
     alacritty
-    kitty
     zsh
     starship
     neovim
