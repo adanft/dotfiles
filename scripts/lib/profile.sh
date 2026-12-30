@@ -7,6 +7,10 @@ valid_profile() {
   esac
 }
 
+is_physical_profile() {
+  [[ "$SELECTED_PROFILE" == "laptop" || "$SELECTED_PROFILE" == "desktop" ]]
+}
+
 select_profile() {
   if [[ -n "$SELECTED_PROFILE" ]]; then
     valid_profile "$SELECTED_PROFILE" || die "Invalid profile: $SELECTED_PROFILE. Use one of: laptop, desktop, vm"

@@ -27,8 +27,10 @@ stage_verify() {
     jq
   )
 
-  if [[ "$SELECTED_PROFILE" == "laptop" || "$SELECTED_PROFILE" == "desktop" ]]; then
+  local services=(greetd.service tty-colors.service)
+  if is_physical_profile; then
     commands+=(bluetoothctl)
+    services+=(bluetooth.service)
   fi
 
   local cmd
@@ -40,23 +42,12 @@ stage_verify() {
     fi
   done
 
-  if system_service_enabled greetd.service; then
-    log_ok "greetd.service is enabled."
-  else
-    log_warn "greetd.service is not enabled."
-  fi
-
-  if system_service_enabled tty-colors.service; then
-    log_ok "tty-colors.service is enabled."
-  else
-    log_warn "tty-colors.service is not enabled."
-  fi
-
-  if [[ "$SELECTED_PROFILE" == "laptop" || "$SELECTED_PROFILE" == "desktop" ]]; then
-    if system_service_enabled bluetooth.service; then
-      log_ok "bluetooth.service is enabled."
+  local service
+  for service in "${services[@]}"; do
+    if system_service_enabled "$service"; then
+      log_ok "$service is enabled."
     else
-      log_warn "bluetooth.service is not enabled."
+      log_warn "$service is not enabled."
     fi
-  fi
+  done
 }

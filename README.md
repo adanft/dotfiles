@@ -123,7 +123,7 @@ All profiles install the shared Hyprland desktop base. The differences are only 
 | Area | Desktop | Laptop | VM |
 | --- | --- | --- | --- |
 | Extra packages | `bluez`, `bluez-utils`, `power-profiles-daemon` | `bluez`, `bluez-utils`, `brightnessctl`, `power-profiles-daemon` | None |
-| Services | NetworkManager, greetd, power profiles, Bluetooth | NetworkManager, greetd, power profiles, Bluetooth | NetworkManager, greetd |
+| Services | NetworkManager, tty-colors, greetd, power profiles, Bluetooth | NetworkManager, tty-colors, greetd, power profiles, Bluetooth | NetworkManager, tty-colors, greetd |
 
 The VM profile is intentionally conservative: no Bluetooth, power profiles, or backlight tooling.
 
@@ -132,11 +132,14 @@ The VM profile is intentionally conservative: no Bluetooth, power profiles, or b
 ### Shared packages
 
 ```text
-hyprland xdg-desktop-portal-hyprland pcmanfm-qt
-ghostty alacritty zsh starship neovim yazi fastfetch
-hyprpicker wireplumber playerctl greetd greetd-tuigreet plymouth imv
-wl-clipboard jq kbd xdg-user-dirs networkmanager git
-bat fzf eza zoxide ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols
+hyprland xdg-desktop-portal-hyprland hyprpicker wl-clipboard
+ghostty alacritty
+zsh starship neovim fastfetch git jq bat fzf eza zoxide
+pcmanfm-qt yazi xdg-user-dirs imv
+wireplumber playerctl
+greetd greetd-tuigreet plymouth kbd
+networkmanager
+ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols
 ```
 
 ### Profile packages

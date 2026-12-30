@@ -24,15 +24,11 @@ stage_services() {
   confirm_and_enable_service tty-colors.service
   confirm_and_enable_service greetd.service
 
-  if [[ "$SELECTED_PROFILE" == "laptop" || "$SELECTED_PROFILE" == "desktop" ]]; then
+  if is_physical_profile; then
     confirm_and_enable_service power-profiles-daemon.service
-  else
-    log_info "Skipping power-profiles-daemon.service for profile: $SELECTED_PROFILE"
-  fi
-
-  if [[ "$SELECTED_PROFILE" == "laptop" || "$SELECTED_PROFILE" == "desktop" ]]; then
     confirm_and_enable_service bluetooth.service
   else
+    log_info "Skipping power-profiles-daemon.service for profile: $SELECTED_PROFILE"
     log_info "Skipping Bluetooth packages/services for profile: $SELECTED_PROFILE"
   fi
 }
