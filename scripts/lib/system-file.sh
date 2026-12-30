@@ -62,7 +62,7 @@ install_system_file() {
     fi
 
     local backup
-    backup="$(system_file_backup_path "$target")"
+    backup="$(backup_path "$target")"
     log_warn "Backing up changed system file: $target -> $backup"
     run_root mv "$target" "$backup"
   fi
