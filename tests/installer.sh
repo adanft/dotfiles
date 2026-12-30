@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# Exercise installer decisions without writing system files or running sudo.
+set -Eeuo pipefail
+
+REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+source scripts/lib/log.sh
+source scripts/lib/backup.sh
+source scripts/lib/system-file.sh
+source scripts/lib/systemd.sh
+source scripts/lib/profile.sh
+source scripts/stages/25-system-configs.sh
+source scripts/stages/30-services.sh
+
+DRY_RUN=0
+SELECTED_PROFILE=vm
+actions=()
+answer=yes
+active_theme=custom
+disabled=""
+
+run_root() { actions+=("$*"); }
+confirm_prompt() { actions+=("prompt"); [[ "$answer" == yes ]]; }
+plymouth-set-default-theme() { printf '%s\n' "$active_theme"; }
+mkinitcpio() { die "Unexpected direct mkinitcpio invocation"; }
+warn_if_mkinitcpio_missing_plymouth_hook() { :; }
+system_service_enabled() { [[ "$1" != "$disabled" ]]; }
+
+expect_actions() {
+  [[ "${actions[*]}" == "$*" ]] || die "Expected [$*], got [${actions[*]}]"
+  actions=()
+}
+
+# Only new content should set the flag; subsequent matches must not clear it.
+changed=0
+mode="$(file_mode greetd/config.toml)"
+install_system_file greetd/config.toml greetd/config.toml "$mode" changed
+[[ "$changed" == 0 ]] || die "Matching file reported a change"
+expect_actions
+install_system_file greetd/config.toml greetd/tuigreet.toml 0644 changed
+install_system_file greetd/config.toml greetd/config.toml "$mode" changed
+[[ "$changed" == 1 ]] || die "File change was lost"
+actions=()
+
+# Simulate a fresh install, then isolated updates and unchanged reruns.
+changed_file=all
+install_system_file() {
+  if [[ -n "${4:-}" && ( "$changed_file" == all || "${2##*/}" == "$changed_file" ) ]]; then
+    printf -v "$4" '%s' 1
+  fi
+}
+
+active_theme=other
+stage_system_configs
+expect_actions "systemctl daemon-reload" "plymouth-set-default-theme custom" prompt "mkinitcpio -P"
+
+changed_file=""
+active_theme=custom
+stage_system_configs
+stage_services
+expect_actions
+
+changed_file=tty-colors.service
+stage_system_configs
+stage_services
+expect_actions "systemctl daemon-reload"
+
+changed_file=custom.plymouth
+stage_system_configs
+expect_actions prompt "mkinitcpio -P"
+
+changed_file=""
+active_theme=other
+stage_system_configs
+expect_actions "plymouth-set-default-theme custom" prompt "mkinitcpio -P"
+
+active_theme=custom
+answer=no
+changed_file=logo.png
+stage_system_configs
+expect_actions prompt
+changed_file=""
+stage_system_configs
+expect_actions
+
+disabled=greetd.service
+stage_services
+expect_actions prompt
+answer=yes
+stage_services
+expect_actions prompt "systemctl enable greetd.service"
+
+DRY_RUN=1
+stage_system_configs
+stage_services
+expect_actions "systemctl enable greetd.service"
+changed_file=all
+stage_system_configs
+expect_actions "systemctl daemon-reload" "mkinitcpio -P"
+echo "Installer checks passed."
