@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+# Copy managed files individually so unrelated files stay in place.
 config_target_current() {
   local source="$1"
   local target="$2"

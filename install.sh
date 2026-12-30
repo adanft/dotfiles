@@ -49,8 +49,8 @@ source "$REPO_ROOT/scripts/lib/prompt.sh"
 source "$REPO_ROOT/scripts/lib/profile.sh"
 # shellcheck source=scripts/lib/backup.sh
 source "$REPO_ROOT/scripts/lib/backup.sh"
-# shellcheck source=scripts/lib/link.sh
-source "$REPO_ROOT/scripts/lib/link.sh"
+# shellcheck source=scripts/lib/copy.sh
+source "$REPO_ROOT/scripts/lib/copy.sh"
 # shellcheck source=scripts/lib/system-file.sh
 source "$REPO_ROOT/scripts/lib/system-file.sh"
 # shellcheck source=scripts/lib/pacman.sh

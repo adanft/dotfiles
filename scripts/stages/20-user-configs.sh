@@ -3,25 +3,22 @@
 stage_user_configs() {
   log_info "Copying repo-owned user configs into local home."
 
-  local links=(
-    ".config/ghostty:$HOME/.config/ghostty"
-    ".config/alacritty:$HOME/.config/alacritty"
-    ".config/starship:$HOME/.config/starship"
-    ".config/fastfetch:$HOME/.config/fastfetch"
-    ".zshrc:$HOME/.zshrc"
-    ".colors.sh:$HOME/.colors.sh"
-    "Wallpapers:$HOME/Wallpapers"
+  local configs=(
+    .config/ghostty
+    .config/alacritty
+    .config/starship
+    .config/fastfetch
+    .zshrc
+    .colors.sh
+    Wallpapers
   )
 
-  local pair source_rel target
-  for pair in "${links[@]}"; do
-    source_rel="${pair%%:*}"
-    target="${pair#*:}"
-    copy_config "$REPO_ROOT/$source_rel" "$target"
+  local relative_path
+  for relative_path in "${configs[@]}"; do
+    copy_config "$REPO_ROOT/$relative_path" "$HOME/$relative_path"
   done
 
   copy_hypr_config
-
   set_default_shell_zsh
 }
 
