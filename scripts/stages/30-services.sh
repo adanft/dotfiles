@@ -1,23 +1,7 @@
 #!/usr/bin/env bash
 
-confirm_and_enable_service() {
-  local service="$1"
-
-  if [[ "$DRY_RUN" == "1" ]]; then
-    enable_system_service "$service"
-    return 0
-  fi
-
-  if ! confirm_prompt "Enable $service now?"; then
-    log_warn "Skipping $service enablement."
-    return 0
-  fi
-
-  enable_system_service "$service"
-}
-
 stage_services() {
-  log_info "Enabling system services."
+  log_info "Checking system services."
   run_root systemctl daemon-reload
 
   confirm_and_enable_service NetworkManager.service

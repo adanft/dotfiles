@@ -184,7 +184,7 @@ Greetd is the login manager, Tuigreet is the text-based login screen, and Plymou
 | `plymouth/logo.png` | `/usr/share/plymouth/themes/custom/logo.png` |
 | `plymouth/spinner.png` | `/usr/share/plymouth/themes/custom/spinner.png` |
 
-It asks before enabling services during a real install:
+The installer skips already enabled services and asks before enabling the others:
 
 | Service | Profiles |
 | --- | --- |
