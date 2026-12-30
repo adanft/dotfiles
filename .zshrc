@@ -12,21 +12,13 @@ bindkey -v
 
 source $HOME/.colors.sh
 
-# Install and star zinit
+# Bootstrap Zinit for plugins and snippets
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
 [ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
 [ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 
 source "${ZINIT_HOME}/zinit.zsh"
-
-# Install and star starship
-zinit ice as"command" from"gh-r" \
-          atclone"./starship init zsh > init.zsh; ./starship completions zsh > _starship" \
-          atpull"%atclone" src"init.zsh"
-zinit light starship/starship
-
-export STARSHIP_CONFIG=$HOME/.config/starship/starship.toml
 
 # Add plugins in zsh
 zinit light zsh-users/zsh-syntax-highlighting
@@ -85,3 +77,9 @@ alias ff="fastfetch"
 source <(fzf --zsh)
 
 eval "$(zoxide init zsh)"
+
+# Starship is installed by pacman.
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi

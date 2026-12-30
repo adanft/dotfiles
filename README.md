@@ -303,7 +303,9 @@ When the NVIDIA kernel module is present, Hyprland also exports the NVIDIA VA-AP
 
 The installer copies `.zshrc`, attempts to set Zsh as the default shell when possible, and keeps `$HOME/.local/bin` in `PATH`.
 
-First Zsh startup needs internet access because `.zshrc` bootstraps Zinit and downloads the configured plugins and Starship prompt.
+Pacman installs Starship before the installer copies `.zshrc`. Zsh initializes it directly using `~/.config/starship/starship.toml`. If migrating manually from the Zinit version, install the `starship` package first. The installer does not delete old Zinit downloads.
+
+First Zsh startup still needs internet access to bootstrap Zinit and download plugins and snippets.
 
 ## Neovim
 
