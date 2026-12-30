@@ -2,7 +2,6 @@
 
 stage_services() {
   log_info "Checking system services."
-  run_root systemctl daemon-reload
 
   confirm_and_enable_service NetworkManager.service
   confirm_and_enable_service tty-colors.service

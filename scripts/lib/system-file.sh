@@ -9,6 +9,8 @@ file_mode() {
   stat -c '%a' "$1" 2>/dev/null || true
 }
 
+# Optional fourth argument: caller's flag to set on a content change.
+# A match or chmod must not clear a previous change in the same group.
 install_system_file() {
   local source="$1"
   local target="$2"
@@ -41,4 +43,8 @@ install_system_file() {
 
   log_info "Installing system file: $source -> $target (mode $mode)"
   run_root install "-Dm$mode" "$source" "$target"
+
+  if [[ -n "${4:-}" ]]; then
+    printf -v "$4" '%s' 1
+  fi
 }

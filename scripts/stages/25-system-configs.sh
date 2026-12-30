@@ -89,13 +89,17 @@ regenerate_initramfs_if_confirmed() {
 }
 
 stage_system_configs() {
+  local unit_changed=0
   log_info "Installing system configuration files."
 
   install_system_file "$REPO_ROOT/greetd/config.toml" /etc/greetd/config.toml 0644
   install_system_file "$REPO_ROOT/greetd/tuigreet.toml" /etc/tuigreet/config.toml 0644
 
   install_system_file "$REPO_ROOT/tty/tty-colors.conf" /usr/share/themes/tty-colors.conf 0644
-  install_system_file "$REPO_ROOT/tty/tty-colors.service" /etc/systemd/system/tty-colors.service 0644
+  install_system_file "$REPO_ROOT/tty/tty-colors.service" /etc/systemd/system/tty-colors.service 0644 unit_changed
+  if (( unit_changed )); then
+    run_root systemctl daemon-reload
+  fi
 
   install_plymouth_theme
   set_default_plymouth_theme

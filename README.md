@@ -184,7 +184,7 @@ Greetd is the login manager, Tuigreet is the text-based login screen, and Plymou
 | `plymouth/logo.png` | `/usr/share/plymouth/themes/custom/logo.png` |
 | `plymouth/spinner.png` | `/usr/share/plymouth/themes/custom/spinner.png` |
 
-The installer skips already enabled services and asks before enabling the others:
+The installer reloads systemd only when it installs or updates `tty-colors.service`. It skips already enabled services and asks before enabling the others:
 
 | Service | Profiles |
 | --- | --- |
