@@ -302,7 +302,7 @@ Main modifier: `SUPER`.
 
 The previous/next workspace helpers cycle through numeric workspaces assigned to the active monitor. With the portable monitor configuration, they fall back to cycling through all numeric workspaces.
 
-`SUPER + D`, `SUPER + E`, `SUPER + T`, `SUPER + W`, `SUPER + L`, `SUPER + X` and `Print` are left free for a desktop shell.
+`SUPER + D`, `SUPER + E`, `SUPER + T`, `SUPER + B`, `SUPER + L`, `SUPER + X` and `Print` are left free for a desktop shell.
 
 ## Using a desktop shell
 
@@ -321,7 +321,7 @@ end)
 hl.bind("SUPER + D", hl.dsp.exec_cmd("rhyven launcher"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("rhyven files"))
 hl.bind("SUPER + T", hl.dsp.exec_cmd("rhyven theme"))
-hl.bind("SUPER + W", hl.dsp.exec_cmd("rhyven wallpaper"))
+hl.bind("SUPER + B", hl.dsp.exec_cmd("rhyven wallpaper"))
 hl.bind("SUPER + X", hl.dsp.exec_cmd("rhyven powermenu"))
 hl.bind("Print", hl.dsp.exec_cmd("rhyven screenshot"))
 ```
@@ -370,6 +370,8 @@ When the NVIDIA kernel module is present, Hyprland also exports `LIBVA_DRIVER_NA
 The installer copies `.zshrc`, attempts to set Zsh as the default shell when possible, and keeps `$HOME/.local/bin` in `PATH`.
 
 Pacman installs Starship before the installer copies `.zshrc`. Zsh initializes it directly using `~/.config/starship/starship.toml`. If migrating manually from the Zinit version, install the `starship` package first. The installer does not delete old Zinit downloads.
+
+Put personal paths, variables, aliases and functions in `~/.zshrc.local`. `.zshrc` loads it when it exists, and the installer never creates, changes or removes it. Move there any lines that other tools append to `~/.zshrc`, because the installer replaces that file when it differs from the repository.
 
 First Zsh startup needs internet access to download Zinit, the completion plugins, autosuggestions, syntax highlighting and the `sudo` snippet (double Escape). If Zinit is unavailable, Zsh warns and continues with built-in completion. The shell no longer loads the `command-not-found` snippet and does not require `pkgfile`.
 

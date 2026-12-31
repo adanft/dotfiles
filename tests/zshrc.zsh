@@ -27,12 +27,15 @@ plugin_dir="$XDG_DATA_HOME/zinit/zinit.git"
 mkdir -p "$plugin_dir" || exit 1
 print -r 'zinit() { calls+=("$*:${+functions[compdef]}") }' > "$plugin_dir/zinit.zsh"
 calls=()
+# Personal settings load after the base and before the widget plugins.
+print -r 'calls+=("local:${+aliases[ff]}")' > "$HOME/.zshrc.local"
 source ./.zshrc
 expected=(
   'light zsh-users/zsh-completions:0'
   'cdreplay -q:1'
   'light Aloxaf/fzf-tab:1'
   'snippet OMZP::sudo:1'
+  'local:1'
   'light zsh-users/zsh-autosuggestions:1'
   'light zsh-users/zsh-syntax-highlighting:1'
 )

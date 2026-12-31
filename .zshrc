@@ -77,6 +77,11 @@ if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
 
+# Personal settings, not managed by the dotfiles.
+if [[ -r "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi
+
 # Wrap widgets only after the other integrations have registered them.
 if (( _zinit_ready )); then
   zinit light zsh-users/zsh-autosuggestions
