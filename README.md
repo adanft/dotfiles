@@ -302,7 +302,7 @@ Main modifier: `SUPER`.
 
 The previous/next workspace helpers cycle through numeric workspaces assigned to the active monitor. With the portable monitor configuration, they fall back to cycling through all numeric workspaces.
 
-`SUPER + D`, `SUPER + E`, `SUPER + L`, `SUPER + X` and `Print` are left free for a desktop shell.
+`SUPER + D`, `SUPER + E`, `SUPER + T`, `SUPER + W`, `SUPER + L`, `SUPER + X` and `Print` are left free for a desktop shell.
 
 ## Using a desktop shell
 
@@ -315,14 +315,18 @@ Rhyven:
 ```lua
 hl.on("hyprland.start", function()
   hl.exec_cmd("rhyven")
+  hl.exec_cmd("rhyven polkit")
 end)
 
 hl.bind("SUPER + D", hl.dsp.exec_cmd("rhyven launcher"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("rhyven files"))
-hl.bind("SUPER + L", hl.dsp.exec_cmd("rhyven lock"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("rhyven theme"))
+hl.bind("SUPER + W", hl.dsp.exec_cmd("rhyven wallpaper"))
 hl.bind("SUPER + X", hl.dsp.exec_cmd("rhyven powermenu"))
 hl.bind("Print", hl.dsp.exec_cmd("rhyven screenshot"))
 ```
+
+`rhyven polkit` is its authentication agent, which lets graphical applications ask for your password. Run only one agent per session.
 
 Noctalia:
 
