@@ -20,6 +20,7 @@ actions=()
 answer=yes
 active_theme=custom
 disabled=""
+enabled_dm=""
 
 run_root() { actions+=("$*"); }
 confirm_prompt() { actions+=("prompt"); [[ "$answer" == yes ]]; }
@@ -27,6 +28,7 @@ plymouth-set-default-theme() { printf '%s\n' "$active_theme"; }
 mkinitcpio() { die "Unexpected direct mkinitcpio invocation"; }
 warn_if_mkinitcpio_missing_plymouth_hook() { :; }
 system_service_enabled() { [[ "$1" != "$disabled" ]]; }
+active_display_manager() { printf '%s\n' "$enabled_dm"; }
 
 expect_actions() {
   [[ "${actions[*]}" == "$*" ]] || die "Expected [$*], got [${actions[*]}]"
@@ -141,6 +143,15 @@ expect_actions prompt
 answer=yes
 stage_services
 expect_actions prompt "systemctl enable greetd.service"
+
+# Another display manager must be left alone instead of aborting the run.
+enabled_dm=sddm.service
+output=$(stage_services 2>&1; printf 'actions=%s' "${actions[*]}")
+[[ "$output" == *"sddm.service is the current display manager"*"actions=" ]] || die "Expected Greetd to be skipped"
+enabled_dm=greetd.service
+stage_services
+expect_actions prompt "systemctl enable greetd.service"
+enabled_dm=""
 
 DRY_RUN=1
 stage_system_configs

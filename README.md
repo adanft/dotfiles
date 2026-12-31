@@ -208,6 +208,8 @@ The installer reloads systemd only when it installs or updates `tty-colors.servi
 | `power-profiles-daemon.service` | desktop, laptop |
 | `bluetooth.service` | desktop, laptop |
 
+If another display manager such as SDDM is already enabled, the installer leaves it in place, skips Greetd and prints the commands to switch.
+
 The installer selects the custom Plymouth theme and checks `/etc/mkinitcpio.conf` for the `plymouth` hook. Only changes to the selected theme or its files trigger a prompt to rebuild the initramfs:
 
 ```sh

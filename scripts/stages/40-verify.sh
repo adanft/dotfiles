@@ -21,16 +21,25 @@ stage_verify() {
     playerctl
     yazi
     fastfetch
+    bat
+    fzf
+    eza
+    zoxide
     imv
     wl-copy
+    grim
+    hyprpicker
     setvtrgb
     jq
   )
 
-  local services=(greetd.service tty-colors.service)
+  local services=(NetworkManager.service greetd.service tty-colors.service)
   if is_physical_profile; then
-    commands+=(bluetoothctl)
-    services+=(bluetooth.service)
+    commands+=(bluetoothctl powerprofilesctl)
+    services+=(bluetooth.service power-profiles-daemon.service)
+  fi
+  if [[ "$SELECTED_PROFILE" == "laptop" ]]; then
+    commands+=(brightnessctl)
   fi
 
   local cmd
