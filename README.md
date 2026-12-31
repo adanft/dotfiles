@@ -383,6 +383,7 @@ These stay in the repository for manual use. The installer never copies them:
 | --- | --- |
 | `.config/nvim` | Personal Neovim configuration. |
 | `root` | Bash and Neovim configuration for the root user. |
+| `x11` | Qtile session for X11, with Rofi, Picom and Dunst. |
 
 Back up any existing files before copying them.
 
