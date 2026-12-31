@@ -9,6 +9,7 @@ source scripts/lib/backup.sh
 source scripts/lib/system-file.sh
 source scripts/lib/systemd.sh
 source scripts/lib/profile.sh
+source scripts/stages/10-packages.sh
 source scripts/stages/20-user-configs.sh
 source scripts/stages/25-system-configs.sh
 source scripts/stages/30-services.sh
@@ -31,6 +32,29 @@ expect_actions() {
   [[ "${actions[*]}" == "$*" ]] || die "Expected [$*], got [${actions[*]}]"
   actions=()
 }
+
+# Every profile needs working audio, but must not replace an existing audio stack.
+(
+  installed=""
+  pacman_installed() { [[ "$1" == "$installed" ]]; }
+  install_pacman_packages() {
+    [[ -z "$installed" ]] || die "Unexpected package transaction"
+    actions+=("$@")
+  }
+  for SELECTED_PROFILE in desktop laptop vm; do
+    actions=()
+    stage_packages
+    for pkg in wireplumber pipewire-pulse pipewire-alsa playerctl; do
+      [[ " ${actions[*]} " == *" $pkg "* ]] || die "$SELECTED_PROFILE missing $pkg"
+    done
+  done
+  for installed in pulseaudio pulseaudio-alsa pipewire-media-session; do
+    if output=$(stage_packages 2>&1); then
+      die "Expected the installer to stop for $installed"
+    fi
+    [[ "$output" == *"$installed"* ]] || die "Expected a warning about $installed"
+  done
+)
 
 # Install only Fastfetch's runtime files, not the editable logo source.
 (

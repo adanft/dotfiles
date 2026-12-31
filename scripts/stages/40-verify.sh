@@ -17,6 +17,7 @@ stage_verify() {
     zsh
     starship
     nvim
+    wpctl
     playerctl
     yazi
     fastfetch

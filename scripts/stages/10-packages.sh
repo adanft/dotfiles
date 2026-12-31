@@ -3,6 +3,14 @@
 stage_packages() {
   select_profile || die "Profile selection cancelled."
 
+  # Never let a noninteractive package transaction decide an audio migration.
+  local conflict
+  for conflict in pulseaudio pulseaudio-alsa pipewire-media-session; do
+    if pacman_installed "$conflict"; then
+      die "Found $conflict. Review the migration to PipeWire and WirePlumber before running this installer. No packages changed."
+    fi
+  done
+
   log_info "Installing official Arch packages for Hyprland and basic dev tooling."
 
   local base_packages=(
@@ -35,6 +43,8 @@ stage_packages() {
 
     # Audio and media controls
     wireplumber
+    pipewire-pulse
+    pipewire-alsa
     playerctl
 
     # Login, boot and console

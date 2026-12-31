@@ -28,6 +28,7 @@ Use `laptop` for battery/backlight support, `desktop` for a full workstation, an
 - This installer is for **Arch Linux only**.
 - Run it as your regular user, not with `sudo ./install.sh`.
 - The installer will ask before enabling services such as Greetd and NetworkManager.
+- If `pulseaudio`, `pulseaudio-alsa` or `pipewire-media-session` is installed, the installer stops before changing packages. Review the [PipeWire migration](https://wiki.archlinux.org/title/PipeWire#Audio) first; the installer does not switch existing audio servers automatically.
 - Existing files that differ from the repo version are backed up next to themselves before being replaced.
 - Unknown files in existing config directories are left untouched.
 - No graphical PolicyKit authentication agent is installed; graphical applications cannot request credentials through a desktop prompt.
@@ -136,7 +137,7 @@ hyprland xdg-desktop-portal-hyprland hyprpicker wl-clipboard
 ghostty alacritty
 zsh starship neovim fastfetch git jq bat fzf eza zoxide
 yazi xdg-user-dirs imv
-wireplumber playerctl
+wireplumber pipewire-pulse pipewire-alsa playerctl
 greetd greetd-tuigreet plymouth kbd
 networkmanager
 ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols
@@ -151,6 +152,12 @@ ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols
 | `vm` | None |
 
 Desktop and laptop profiles provide the BlueZ daemon and `bluetoothctl` command without installing a graphical Bluetooth manager.
+
+### Audio
+
+All profiles use WirePlumber for device management and `wpctl` for volume and mute keys. `pipewire-pulse` and `pipewire-alsa` pull in `pipewire-audio` and route PulseAudio and ALSA clients through PipeWire. Hardware-specific firmware such as `sof-firmware` and JACK support are optional.
+
+After logging in, check audio devices with `wpctl status`. Open an MPRIS-compatible player and run `playerctl --list-all` to check whether the playback keys can control it.
 
 ## What gets copied
 
