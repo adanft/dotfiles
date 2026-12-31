@@ -1,6 +1,6 @@
 # adanft dotfiles
 
-A clean, practical Arch Linux base built around **Hyprland**, **Zsh**, and modern terminal tooling. The goal is to provide a focused environment for coding and navigation without imposing a full desktop shell.
+A clean, practical Arch Linux base built around **Hyprland**, **Zsh**, and modern terminal tooling. It works on its own for coding and navigation, and serves as a base for [any desktop shell](#using-a-desktop-shell).
 
 ## Quick start
 
@@ -27,12 +27,12 @@ Use `laptop` for battery/backlight support, `desktop` for a full workstation, an
 
 - This installer is for **Arch Linux only**.
 - Run it as your regular user, not with `sudo ./install.sh`.
+- Update the system first with `sudo pacman -Syu`. The installer does not refresh the package databases.
 - The installer will ask before enabling services such as Greetd and NetworkManager.
 - If `pulseaudio`, `pulseaudio-alsa` or `pipewire-media-session` is installed, the installer stops before changing packages. Review the [PipeWire migration](https://wiki.archlinux.org/title/PipeWire#Audio) first; the installer does not switch existing audio servers automatically.
 - Existing files that differ from the repo version are backed up next to themselves before being replaced.
 - Unknown files in existing config directories are left untouched.
-- No graphical PolicyKit authentication agent is installed; graphical applications cannot request credentials through a desktop prompt.
-- Skip the bootloader section if you do not know which bootloader you use yet.
+- No graphical PolicyKit authentication agent is installed; graphical applications cannot request credentials through a desktop prompt unless your desktop shell provides one.
 
 ## Screenshots
 
@@ -65,13 +65,8 @@ Use `laptop` for battery/backlight support, `desktop` for a full workstation, an
 - Arch Linux.
 - A user account with `sudo` access.
 - Internet access for package installation and first Zsh plugin bootstrap.
-- A Nerd Font capable of rendering icons.
-- Visual themes/icons installed manually if you want the exact look:
-  - `Sweet-Rainbow`
-  - `Sweet-Ambar-Blue-Dark-v40`
-  - `candy-icons`
-  - `Qogir`
-  - `Sweet-cursors` cursor theme for Hyprland
+
+The installer provides the Nerd Fonts. It does not install or select GTK, icon or cursor themes.
 
 ## Install
 
@@ -379,6 +374,17 @@ First Zsh startup needs internet access to download Zinit, the completion plugin
 The installer installs the `neovim` binary only. It does not copy or manage a Neovim configuration.
 
 Use your own Neovim configuration if you want one. This keeps the desktop installer focused and avoids forcing editor preferences onto the machine.
+
+## Optional files
+
+These stay in the repository for manual use. The installer never copies them:
+
+| Path | Purpose |
+| --- | --- |
+| `.config/nvim` | Personal Neovim configuration. |
+| `root` | Bash and Neovim configuration for the root user. |
+
+Back up any existing files before copying them.
 
 ## After installation checklist
 
