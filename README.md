@@ -276,6 +276,7 @@ Main modifier: `SUPER`.
 | `SUPER + Return` | Open Ghostty. |
 | `SUPER + Shift + Return` | Open Alacritty. |
 | `SUPER + Q` | Close focused window. |
+| `SUPER + Shift + E` | Exit Hyprland and end the session. |
 | `SUPER + F` | Toggle fullscreen. |
 | `SUPER + Space` | Toggle floating mode. |
 | `SUPER + P` | Toggle pseudo tiling. |
@@ -297,6 +298,8 @@ Main modifier: `SUPER`.
 | `XF86AudioLowerVolume` | Decrease volume with `wpctl`. |
 | `XF86AudioMute` | Toggle output mute. |
 | `XF86AudioMicMute` | Toggle microphone mute. |
+| `XF86MonBrightnessUp` | Increase brightness with `brightnessctl` (laptop profile). |
+| `XF86MonBrightnessDown` | Decrease brightness with `brightnessctl` (laptop profile). |
 | `XF86AudioNext` | Next media item with `playerctl`. |
 | `XF86AudioPause` | Play/pause media with `playerctl`. |
 | `XF86AudioPlay` | Play/pause media with `playerctl`. |
@@ -304,7 +307,48 @@ Main modifier: `SUPER`.
 
 The previous/next workspace helpers cycle through numeric workspaces assigned to the active monitor. With the portable monitor configuration, they fall back to cycling through all numeric workspaces.
 
-Laptop brightness keybindings are included as commented examples in `hyprland.lua`; enable them if your laptop backlight device works with `brightnessctl`.
+`SUPER + D`, `SUPER + E`, `SUPER + L`, `SUPER + X` and `Print` are left free for a desktop shell.
+
+## Using a desktop shell
+
+The base has no bar, launcher, notifications, lock screen or wallpaper. Those belong to a desktop shell such as Rhyven, Noctalia or DankMaterialShell, installed separately by following its own instructions.
+
+To connect one, create `~/.config/hypr/shell.lua`. `hyprland.lua` loads it last when it exists, and the installer never creates, changes or removes it. If the file has an error, Hyprland reports it and keeps the base configuration.
+
+Rhyven:
+
+```lua
+hl.on("hyprland.start", function()
+  hl.exec_cmd("rhyven")
+end)
+
+hl.bind("SUPER + D", hl.dsp.exec_cmd("rhyven launcher"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("rhyven files"))
+hl.bind("SUPER + L", hl.dsp.exec_cmd("rhyven lock"))
+hl.bind("SUPER + X", hl.dsp.exec_cmd("rhyven powermenu"))
+hl.bind("Print", hl.dsp.exec_cmd("rhyven screenshot"))
+```
+
+Noctalia:
+
+```lua
+hl.on("hyprland.start", function()
+  hl.exec_cmd("noctalia")
+end)
+
+hl.bind("SUPER + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+```
+
+Log out and back in after adding the file, because `hyprland.start` only runs when the session starts. To replace a base keybinding, call `hl.unbind` first, for example `hl.unbind("XF86AudioRaiseVolume")`; otherwise both actions run.
+
+Personal cursor and GTK themes can go in the same file, once installed:
+
+```lua
+hl.env("XCURSOR_THEME", "Sweet-cursors")
+hl.env("HYPRCURSOR_THEME", "Sweet-cursors")
+```
+
+Avoid setting `GTK_THEME` there: it overrides the theme chosen by the shell.
 
 ## Hyprland monitor layout
 

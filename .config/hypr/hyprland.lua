@@ -56,10 +56,8 @@ local toggle_layout = "$HOME/.config/hypr/scripts/toggle_layout.sh"
 -- Environment --
 -----------------
 
-hl.env("GTK_THEME", "Sweet-Ambar-Blue-Dark-v40")
-hl.env("XCURSOR_THEME", "Sweet-cursors")
+-- Themes are left to the desktop shell or shell.lua.
 hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "Sweet-cursors")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 local nvidia_module = io.open("/sys/module/nvidia/version", "r")
@@ -146,6 +144,7 @@ local main_mod = "SUPER"
 hl.bind(main_mod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(main_mod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(secondary_terminal))
 hl.bind(main_mod .. " + Q", hl.dsp.window.close())
+hl.bind(main_mod .. " + SHIFT + E", hl.dsp.exit())
 hl.bind(main_mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(main_mod .. " + SPACE", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(main_mod .. " + P", hl.dsp.window.pseudo())
@@ -184,9 +183,9 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 
--- Laptop only: requires brightnessctl and a backlight device.
--- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
--- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+-- brightnessctl is installed by the laptop profile only.
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
@@ -228,3 +227,13 @@ hl.window_rule({
   move = "20 monitor_h-120",
   float = true,
 })
+
+-------------------
+-- Desktop shell --
+-------------------
+
+-- Optional and not managed by this repository: ~/.config/hypr/shell.lua starts
+-- a desktop shell and adds its keybinds. Loaded last so it can override the base.
+if package.searchpath("shell", package.path) then
+  require("shell")
+end
