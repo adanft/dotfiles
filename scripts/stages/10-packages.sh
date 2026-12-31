@@ -32,6 +32,7 @@ stage_packages() {
     neovim
     fastfetch
     git
+    less
     jq
     bat
     fzf
@@ -61,6 +62,7 @@ stage_packages() {
     # Fonts
     ttf-iosevkaterm-nerd
     ttf-nerd-fonts-symbols
+    noto-fonts-emoji
   )
 
   install_pacman_packages "${base_packages[@]}"

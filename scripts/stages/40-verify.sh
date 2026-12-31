@@ -21,6 +21,7 @@ stage_verify() {
     playerctl
     yazi
     fastfetch
+    less
     bat
     fzf
     eza

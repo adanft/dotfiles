@@ -66,7 +66,7 @@ Use `laptop` for battery/backlight support, `desktop` for a full workstation, an
 - A user account with `sudo` access.
 - Internet access for package installation and first Zsh plugin bootstrap.
 
-The installer provides the Nerd Fonts. It does not install or select GTK, icon or cursor themes.
+The installer provides the Nerd Fonts and an emoji font. It does not install or select GTK, icon or cursor themes.
 
 ## Install
 
@@ -131,12 +131,12 @@ The VM profile is intentionally conservative: no Bluetooth, power profiles, or b
 hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
 grim hyprpicker wl-clipboard
 ghostty alacritty
-zsh starship neovim fastfetch git jq bat fzf eza zoxide
+zsh starship neovim fastfetch git less jq bat fzf eza zoxide
 yazi xdg-user-dirs imv
 wireplumber pipewire-pulse pipewire-alsa playerctl
 greetd greetd-tuigreet plymouth kbd
 networkmanager
-ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols
+ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols noto-fonts-emoji
 ```
 
 ### Desktop portals
