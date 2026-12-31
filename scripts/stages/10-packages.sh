@@ -29,7 +29,6 @@ stage_packages() {
     zoxide
 
     # File management and image viewing
-    pcmanfm-qt
     yazi
     xdg-user-dirs
     imv

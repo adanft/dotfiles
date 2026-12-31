@@ -135,7 +135,7 @@ The VM profile is intentionally conservative: no Bluetooth, power profiles, or b
 hyprland xdg-desktop-portal-hyprland hyprpicker wl-clipboard
 ghostty alacritty
 zsh starship neovim fastfetch git jq bat fzf eza zoxide
-pcmanfm-qt yazi xdg-user-dirs imv
+yazi xdg-user-dirs imv
 wireplumber playerctl
 greetd greetd-tuigreet plymouth kbd
 networkmanager
@@ -267,7 +267,6 @@ Main modifier: `SUPER`.
 | `SUPER + P` | Toggle pseudo tiling. |
 | `SUPER + J` | Toggle split direction. |
 | `SUPER + Tab` | Run layout toggle script. |
-| `SUPER + E` | Open PCManFM-Qt. |
 | `SUPER + Shift + P` | Open Hyprpicker color picker. |
 | `SUPER + Left/Right/Up/Down` | Focus window in that direction. |
 | `SUPER + 1..9` | Switch to workspace 1..9. |

@@ -12,7 +12,6 @@ stage_verify() {
   local commands=(
     Hyprland
     tuigreet
-    pcmanfm-qt
     ghostty
     alacritty
     zsh

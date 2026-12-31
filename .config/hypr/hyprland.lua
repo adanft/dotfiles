@@ -47,7 +47,6 @@ end
 
 local terminal = "ghostty"
 local secondary_terminal = "alacritty"
-local file_manager = "pcmanfm-qt"
 local picker = "hyprpicker -a"
 local focus_workspace = "$HOME/.config/hypr/scripts/focus_workspace.sh"
 local move_window_workspace = "$HOME/.config/hypr/scripts/move_window_workspace.sh"
@@ -153,7 +152,6 @@ hl.bind(main_mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(main_mod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(main_mod .. " + TAB", hl.dsp.exec_cmd(toggle_layout))
 
-hl.bind(main_mod .. " + E", hl.dsp.exec_cmd(file_manager))
 hl.bind(main_mod .. " + SHIFT + P", hl.dsp.exec_cmd(picker))
 
 hl.bind(main_mod .. " + left", hl.dsp.focus({ direction = "l" }))
