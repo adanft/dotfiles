@@ -17,6 +17,8 @@ stage_packages() {
     # Desktop and Wayland
     hyprland
     xdg-desktop-portal-hyprland
+    xdg-desktop-portal-gtk
+    grim
     hyprpicker
     wl-clipboard
 

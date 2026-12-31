@@ -133,7 +133,8 @@ The VM profile is intentionally conservative: no Bluetooth, power profiles, or b
 ### Shared packages
 
 ```text
-hyprland xdg-desktop-portal-hyprland hyprpicker wl-clipboard
+hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+grim hyprpicker wl-clipboard
 ghostty alacritty
 zsh starship neovim fastfetch git jq bat fzf eza zoxide
 yazi xdg-user-dirs imv
@@ -142,6 +143,10 @@ greetd greetd-tuigreet plymouth kbd
 networkmanager
 ttf-iosevkaterm-nerd ttf-nerd-fonts-symbols
 ```
+
+### Desktop portals
+
+The Hyprland portal handles screen sharing and screenshots, and needs `grim` for the latter. It has no file chooser, so `xdg-desktop-portal-gtk` provides one for Flatpak and other portal-aware applications.
 
 ### Profile packages
 

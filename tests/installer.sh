@@ -33,7 +33,7 @@ expect_actions() {
   actions=()
 }
 
-# Every profile needs working audio, but must not replace an existing audio stack.
+# Every profile needs working portals and audio, but must not replace an existing audio stack.
 (
   installed=""
   pacman_installed() { [[ "$1" == "$installed" ]]; }
@@ -44,7 +44,7 @@ expect_actions() {
   for SELECTED_PROFILE in desktop laptop vm; do
     actions=()
     stage_packages
-    for pkg in wireplumber pipewire-pulse pipewire-alsa playerctl; do
+    for pkg in xdg-desktop-portal-gtk grim wireplumber pipewire-pulse pipewire-alsa playerctl; do
       [[ " ${actions[*]} " == *" $pkg "* ]] || die "$SELECTED_PROFILE missing $pkg"
     done
   done
